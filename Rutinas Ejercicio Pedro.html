@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rutinas">
+<title>Plan 8 Rutinas</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #0f0f0f;
+    --bg2: #1a1a1a;
+    --bg3: #242424;
+    --bg4: #2e2e2e;
+    --txt: #f0ede8;
+    --txt2: #9a9590;
+    --txt3: #5a5650;
+    --accent: #c8f090;
+    --accent2: #90d0f0;
+    --amber: #f0c060;
+    --coral: #f09080;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --pierna-bg: rgba(144,208,240,0.12);
+    --pierna-txt: #90d0f0;
+    --superior-bg: rgba(200,180,240,0.12);
+    --superior-txt: #c8b4f0;
+    --hombro-bg: rgba(240,192,96,0.12);
+    --hombro-txt: #f0c060;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--txt);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+    overscroll-behavior: none;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,15,15,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 0.5px solid var(--border2);
+    padding: calc(var(--safe-top) + 12px) 16px 12px;
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .app-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: .04em;
+  }
+  .app-sub {
+    font-size: 11px;
+    color: var(--txt3);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* NAV PILLS */
+  .nav-wrap {
+    background: var(--bg);
+    border-bottom: 0.5px solid var(--border);
+    padding: 10px 16px;
+    position: sticky;
+    top: 65px;
+    z-index: 99;
+  }
+  .nav-scroll {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .nav-scroll::-webkit-scrollbar { display: none; }
+  .nb {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'DM Mono', monospace;
+    border: 0.5px solid var(--border2);
+    border-radius: 20px;
+    background: var(--bg2);
+    color: var(--txt2);
+    cursor: pointer;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .nb.active {
+    background: var(--accent);
+    color: #0f0f0f;
+    border-color: var(--accent);
+  }
+  .nb.hombro-pill.active {
+    background: var(--amber);
+    color: #0f0f0f;
+    border-color: var(--amber);
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px 16px calc(var(--safe-bottom) + 24px);
+  }
+
+  /* ROUTINE HEADER */
+  .r-header {
+    margin-bottom: 16px;
+  }
+  .r-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--txt3);
+    letter-spacing: .08em;
+    margin-bottom: 4px;
+  }
+  .r-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--txt);
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+  .tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    padding: 3px 9px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border2);
+    color: var(--txt2);
+    background: var(--bg2);
+  }
+  .tag-time { color: var(--accent2); border-color: rgba(144,208,240,0.25); background: rgba(144,208,240,0.06); }
+  .tag-opt  { color: var(--amber);  border-color: rgba(240,192,96,0.25);  background: rgba(240,192,96,0.06); }
+
+  /* SECTION LABEL */
+  .slbl {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--txt3);
+    font-family: 'DM Mono', monospace;
+    margin: 18px 0 8px;
+  }
+
+  /* WARMUP */
+  .wu-list { display: flex; flex-direction: column; gap: 4px; }
+  .wu-row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg2);
+    align-items: start;
+  }
+  .wu-name { font-size: 12px; font-weight: 500; color: var(--txt); }
+  .wu-desc { font-size: 11px; color: var(--txt2); line-height: 1.4; }
+
+  /* BLOCK CARD */
+  .bcard {
+    border: 0.5px solid var(--border2);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    background: var(--bg2);
+  }
+  .bcard.opt { border-color: rgba(240,192,96,0.3); }
+
+  .bhead {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: var(--bg3);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .bcard.opt .bhead { background: rgba(240,192,96,0.06); }
+
+  .bname { font-size: 13px; font-weight: 500; color: var(--txt); }
+  .bcard.opt .bname { color: var(--amber); }
+
+  .bspecs { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+  .bspec {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 0.5px solid var(--border2);
+    color: var(--txt2);
+    background: var(--bg4);
+  }
+  .mc  { background: rgba(200,240,144,0.1); color: var(--accent); border-color: rgba(200,240,144,0.2); }
+  .msp { background: rgba(144,208,240,0.1); color: var(--accent2); border-color: rgba(144,208,240,0.2); }
+
+  /* EXERCISE TABLE */
+  .ex-list { display: flex; flex-direction: column; }
+  .ex-row {
+    display: grid;
+    grid-template-columns: 1fr 64px 90px;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 0.5px solid var(--border);
+    align-items: start;
+  }
+  .ex-row:last-child { border-bottom: none; }
+  .ex-name { font-size: 13px; font-weight: 500; color: var(--txt); margin-bottom: 2px; }
+  .ex-muscle { font-size: 10px; color: var(--txt3); font-family: 'DM Mono', monospace; margin-bottom: 3px; }
+  .ex-desc { font-size: 11px; color: var(--txt2); line-height: 1.4; }
+  .ex-group { display: flex; align-items: flex-start; padding-top: 2px; }
+  .gtag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-family: 'DM Mono', monospace;
+  }
+  .gp  { background: var(--pierna-bg);   color: var(--pierna-txt); }
+  .gs  { background: var(--superior-bg); color: var(--superior-txt); }
+  .gh  { background: var(--hombro-bg);   color: var(--hombro-txt); }
+  .ex-reps { font-size: 11px; color: var(--txt2); font-family: 'DM Mono', monospace; padding-top: 3px; text-align: right; }
+
+  /* COOLDOWN */
+  .cd-list { display: flex; flex-wrap: wrap; gap: 5px; }
+  .cd-item {
+    font-size: 11px;
+    padding: 4px 10px;
+    border: 0.5px solid var(--border);
+    border-radius: 20px;
+    color: var(--txt2);
+    background: var(--bg2);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    background: var(--bg2);
+    border-radius: 10px;
+    border: 0.5px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .li { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--txt2); }
+
+  @media (max-width: 400px) {
+    .wu-row { grid-template-columns: 1fr; }
+    .ex-row { grid-template-columns: 1fr 56px 80px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <div class="app-title">PLAN · 8 RUTINAS</div>
+      <div class="app-sub">Fuerza · Potencia · Pliometría</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-scroll" id="nav"></div>
+</div>
+
+<div class="main">
+  <div class="legend">
+    <div class="li"><span class="gtag gp">Pierna</span></div>
+    <div class="li"><span class="gtag gs">Superior</span></div>
+    <div class="li"><span class="gtag gh">Hombro</span></div>
+    <div class="li"><span class="bspec mc">Circuito</span> seguidos</div>
+    <div class="li"><span class="bspec msp">Superserie</span> alternados</div>
+    <div class="li" style="color:var(--amber)">C y D = opcionales</div>
+  </div>
+  <div id="ct"></div>
+</div>
+
+<script>
+const R=[
+{id:1,name:"Espalda y bíceps · Pliometría bilateral",time:"A+B: ~45 min · +C+D: ~65 min",focus:"Espalda · Bíceps · Pliometría bilateral",hombro:false,
+wu:[
+{n:"Jumping jacks 45 seg",d:"Activa circulación general. Calienta tobillo, rodilla y cadera antes del salto."},
+{n:"Hip circles x10 c/lado",d:"De pie, manos en cadera. Círculos amplios con la pelvis para movilizar la cadera."},
+{n:"Band pull-apart x15",d:"Banda al pecho, brazos extendidos. Abre hasta tensión máxima activando deltoides posterior y romboides."},
+{n:"Inchworm x6",d:"Desde de pie baja las manos al suelo y camina hasta plancha. Activa core, isquiotibiales y hombro."}
+],
+bl:[
+{n:"Bloque A",met:"c",s:"3 series",rest:"75 seg entre rondas",opt:false,ex:[
+{n:"Box jump",g:"p",m:"Cuádriceps · Glúteo · Gemelos",rp:"6 reps",d:"Desde posición atlética salta al cajón y aterriza en semiflexión. Baja caminando, nunca saltando de vuelta al suelo."},
+{n:"Jalón al pecho agarre ancho",g:"s",m:"Dorsal · Bíceps · Romboides",rp:"8 reps",d:"Agarre a ancho de hombros, tira hasta la clavícula. Contrae la escápula al final de cada rep."},
+{n:"Broad jump",g:"p",m:"Cuádriceps · Glúteo · Isquiotibial",rp:"5 reps",d:"Salto horizontal máximo desde dos piernas. Aterriza en semiflexión absorbiendo con cadera y rodilla al mismo tiempo."},
+{n:"Remo mancuerna un brazo",g:"s",m:"Dorsal · Romboides · Bíceps",rp:"10 reps c/lado",d:"Rodilla en banco, espalda paralela al suelo. Tira el codo hacia el techo. Pausa de contracción al final."}
+]},
+{n:"Bloque B",met:"c",s:"3 series",rest:"60 seg entre rondas",opt:false,ex:[
+{n:"Broad jump hacia atrás",g:"p",m:"Glúteo · Isquiotibial · Gemelos",rp:"5 reps",d:"Salto horizontal hacia atrás desde dos piernas. Carga excéntricamente isquiotibiales y glúteo. Aterriza suave absorbiendo con cadera y rodilla."},
+{n:"Face pull en polea",g:"s",m:"Deltoides posterior · Manguito rotador",rp:"15 reps",d:"Polea alta, tira hacia la cara separando las manos al final. Activa manguito rotador y deltoides posterior."},
+{n:"Jump squat con mancuernas ligeras",g:"p",m:"Cuádriceps · Glúteo · Gemelos",rp:"8 reps",d:"Mancuernas a los lados (5–10 kg). Sentadilla hasta 90° y explosión hacia arriba. Añade carga al salto sin romper técnica."},
+{n:"Curl bíceps con barra",g:"s",m:"Bíceps · Braquial",rp:"10 reps",d:"Codos pegados al torso en todo el recorrido. Controla la bajada en 2 seg para mayor estímulo muscular."}
+]},
+{n:"Bloque C — opcional",met:"c",s:"2 series",rest:"60 seg entre rondas",opt:true,ex:[
+{n:"Single-leg hop lineal",g:"p",m:"Cuádriceps · Gemelos · Glúteo",rp:"6 reps c/pierna",d:"Saltos consecutivos hacia adelante en una sola pierna. Maximiza tiempo en el aire, minimiza contacto con el suelo."},
+{n:"Pull-over con mancuerna",g:"s",m:"Dorsal · Pectoral costal · Core",rp:"12 reps",d:"Acostado en banco, mancuerna detrás de la cabeza. Arco controlado. Trabaja dorsal y pectoral en el mismo movimiento."}
+]},
+{n:"Bloque D — opcional",met:"s",s:"3 series",rest:"45 seg entre ejercicios",opt:true,ex:[
+{n:"Curl martillo mancuernas",g:"s",m:"Braquial · Braquiorradial · Bíceps",rp:"12 reps",d:"Agarre neutro (pulgar hacia arriba). Trabaja braquial y braquiorradial además del bíceps. Codos fijos al torso."},
+{n:"Curl bíceps inclinado mancuernas",g:"s",m:"Bíceps cabeza larga",rp:"12 reps",d:"En banco 45°, el hombro queda detrás del cuerpo. Máximo estiramiento del bíceps al inicio de cada rep."},
+{n:"Face pull con rotación externa",g:"h",m:"Deltoides posterior · Manguito rotador",rp:"15 reps",d:"Al final del jalón rota los antebrazos hacia arriba. Trabaja manguito rotador y deltoides posterior. Hombro diario."}
+]}
+],cd:["Dorsal en barra","Isquiotibial en suelo","Cadera flexor"]},
+
+{id:2,name:"Pecho y tríceps · Fuerza bilateral",time:"A+B: ~45 min · +C+D: ~65 min",focus:"Pecho · Tríceps · Fuerza bilateral",hombro:false,
+wu:[
+{n:"Sentadilla corporal x12",d:"Lenta y controlada. Calienta rodilla, cadera y tobillo antes de poner carga en la barra."},
+{n:"Push-up lento x8",d:"Baja en 3 seg, sube normal. Activa pecho, hombro anterior y core antes de la banca."},
+{n:"Peso muerto barra vacía x8",d:"Engrasa el patrón de bisagra de cadera. Espalda neutral en todo el recorrido."},
+{n:"Rotación torácica x8 c/lado",d:"En cuadrupedia, mano detrás de la cabeza. Rota hacia arriba movilizando la columna torácica."}
+],
+bl:[
+{n:"Bloque A",met:"c",s:"3 series",rest:"80 seg entre rondas",opt:false,ex:[
+{n:"Sentadilla con barra",g:"p",m:"Cuádriceps · Glúteo · Isquiotibial",rp:"6 reps",d:"Barra en trapecio, pies a ancho de hombros. Baja hasta paralelo o por debajo si la movilidad lo permite. Subida explosiva."},
+{n:"Press de banca con barra",g:"s",m:"Pectoral mayor · Deltoides anterior · Tríceps",rp:"8 reps",d:"Escápulas retraídas, barra baja al esternón, codos a 45°. Empuje explosivo desde la posición más baja."},
+{n:"Peso muerto rumano",g:"p",m:"Isquiotibial · Glúteo · Erector espinal",rp:"8 reps",d:"Rodillas ligeramente flexionadas. Desliza la barra por las piernas hasta sentir tensión máxima en el isquiotibial."},
+{n:"Fondos en paralelas",g:"s",m:"Pectoral · Tríceps · Deltoides anterior",rp:"10 reps",d:"Tronco ligeramente inclinado hacia adelante para mayor activación de pecho. Baja hasta hombro paralelo al codo."}
+]},
+{n:"Bloque B",met:"c",s:"3 series",rest:"60 seg entre rondas",opt:false,ex:[
+{n:"Sentadilla goblet con pausa 2 seg",g:"p",m:"Cuádriceps · Glúteo · Core",rp:"10 reps",d:"Mancuerna o kettlebell al pecho, baja hasta el fondo y pausa 2 seg sin rebotar. Desarrolla fuerza en el rango más profundo de la sentadilla."},
+{n:"Press inclinado con mancuernas",g:"s",m:"Pectoral superior · Deltoides anterior · Tríceps",rp:"10 reps",d:"Banco a 30–45°, mancuernas bajan al pectoral superior. Mayor activación de la zona clavicular del pecho."},
+{n:"Step-up explosivo a cajón",g:"p",m:"Cuádriceps · Glúteo medio",rp:"6 reps c/pierna",d:"Sube al cajón con impulso alternando piernas. Aterriza controlado absorbiendo el impacto con rodilla y cadera."},
+{n:"Press francés barra EZ",g:"s",m:"Tríceps cabeza larga",rp:"10 reps",d:"Acostado, barra baja a la frente doblando solo los codos. Mantén los codos apuntando al techo en todo momento."}
+]},
+{n:"Bloque C — opcional",met:"c",s:"2 series",rest:"60 seg entre rondas",opt:true,ex:[
+{n:"Jump squat peso corporal",g:"p",m:"Cuádriceps · Glúteo · Gemelos",rp:"10 reps",d:"Sentadilla hasta 90° y explosión hacia arriba. Aterriza suave absorbiendo primero con la punta del pie."},
+{n:"Aperturas con mancuernas",g:"s",m:"Pectoral mayor fibras medias",rp:"12 reps",d:"En banco plano, mancuernas bajan describiendo un arco hasta nivel del hombro. Estiramiento máximo del pectoral."}
+]},
+{n:"Bloque D — opcional",met:"s",s:"3 series",rest:"45 seg entre ejercicios",opt:true,ex:[
+{n:"Press francés barra EZ",g:"s",m:"Tríceps cabeza larga",rp:"10 reps",d:"Acostado, barra baja a la frente doblando solo los codos. Mantén los codos apuntando al techo."},
+{n:"Extensión tríceps en polea cuerda",g:"s",m:"Tríceps cabeza lateral",rp:"12 reps",d:"Con cuerda, al extender separa las manos hacia afuera al final. Mayor activación de la cabeza lateral del tríceps."},
+{n:"Elevaciones laterales mancuernas",g:"h",m:"Deltoides medio",rp:"14 reps",d:"Codos ligeramente flexionados, sube hasta la altura del hombro. No uses inercia del torso. Hombro diario."}
+]}
+],cd:["Pecho en pared","Cuádriceps de pie","Estiramiento antebrazo"]},
+
+{id:3,name:"Espalda completa y bíceps · Pliometría unilateral",time:"A+B: ~45 min · +C+D: ~65 min",focus:"Espalda · Bíceps · Pliometría unilateral",hombro:false,
+wu:[
+{n:"Saltos de cuerda 45 seg",d:"Activa tobillo, pantorrilla y coordinación. Base necesaria para la pliometría unilateral que sigue."},
+{n:"Single-leg balance x20 seg c/pierna",d:"De pie en una pierna, ojos abiertos. Activa estabilizadores de tobillo y rodilla antes del salto unilateral."},
+{n:"Band pull-apart x15",d:"Banda a altura del pecho. Abre los brazos hasta tensión completa activando trapecio medio y romboides."},
+{n:"Hip hinge sin peso x10",d:"Empuja caderas hacia atrás manteniendo espalda neutral. Engrasa el patrón de bisagra antes de cargar peso."}
+],
+bl:[
+{n:"Bloque A",met:"c",s:"3 series",rest:"90 seg entre rondas",opt:false,ex:[
+{n:"Single-leg box jump",g:"p",m:"Cuádriceps · Glúteo · Estabilizadores tobillo",rp:"5 reps c/pierna",d:"Salta al cajón desde una sola pierna y aterriza en la misma pierna en semiflexión. Alta demanda de estabilidad y potencia."},
+{n:"Remo pendlay con barra",g:"s",m:"Dorsal · Romboides · Trapecio · Bíceps",rp:"6 reps",d:"La barra parte del suelo en cada rep. Jalón explosivo hacia el ombligo con la espalda paralela al suelo en todo momento."},
+{n:"Single-leg hop lineal",g:"p",m:"Cuádriceps · Gemelos · Glúteo",rp:"6 reps c/pierna",d:"Saltos consecutivos hacia adelante en una sola pierna. Maximiza tiempo en el aire y minimiza el contacto con el suelo."},
+{n:"Jalón al pecho agarre estrecho",g:"s",m:"Dorsal inferior · Bíceps · Pectoral costal",rp:"8 reps",d:"Agarre estrecho, tira hasta el esternón. Mayor activación del dorsal inferior y bíceps respecto al agarre ancho."}
+]},
+{n:"Bloque B",met:"c",s:"3 series",rest:"60 seg entre rondas",opt:false,ex:[
+{n:"Bulgarian split squat",g:"p",m:"Cuádriceps · Glúteo mayor · Isquiotibial",rp:"8 reps c/pierna",d:"Pie trasero en banco, baja hasta muslo paralelo. Mayor demanda unilateral que la sentadilla. Torso erguido en todo momento."},
+{n:"Pull-over en polea",g:"s",m:"Dorsal · Pectoral costal · Core",rp:"12 reps",d:"De pie frente a la polea alta, brazos extendidos. Lleva las manos al muslo describiendo un arco. Trabaja dorsal en estiramiento total."},
+{n:"Split jump (tijera explosiva)",g:"p",m:"Cuádriceps · Glúteo · Gemelos",rp:"8 reps c/pierna",d:"En posición de zancada, salta y cambia de pierna en el aire. Alta demanda cardiovascular y pliométrica simultánea."},
+{n:"Remo en polea sentado",g:"s",m:"Dorsal · Romboides · Trapecio medio",rp:"12 reps",d:"Pecho contra el pad, tira hasta que los codos queden atrás del torso. Contrae la escápula al final de cada rep."}
+]},
+{n:"Bloque C — opcional",met:"c",s:"2 series",rest:"60 seg entre rondas",opt:true,ex:[
+{n:"Lateral bound",g:"p",m:"Glúteo medio · Cuádriceps · Estabilizadores tobillo",rp:"6 reps c/pierna",d:"Salto lateral de una pierna a la otra cubriendo la mayor distancia posible. Activa glúteo medio y coordinación lateral."},
+{n:"Pull-over con mancuerna",g:"s",m:"Dorsal · Pectoral costal · Core",rp:"12 reps",d:"Acostado en banco, mancuerna detrás de la cabeza. Arco controlado. Trabaja dorsal y pectoral en el mismo movimiento."}
+]},
+{n:"Bloque D — opcional",met:"s",s:"3 series",rest:"45 seg entre ejercicios",opt:true,ex:[
+{n:"Curl bíceps inclinado mancuernas",g:"s",m:"Bíceps cabeza larga",rp:"12 reps",d:"En banco 45°, el hombro queda detrás del cuerpo. Máximo estiramiento del bíceps al inicio de cada repetición."},
+{n:"Curl martillo en polea baja",g:"s",m:"Braquial · Braquiorradial",rp:"12 reps",d:"El cable mantiene tensión constante en todo el rango. Agarre neutro, codos fijos al costado del cuerpo."},
+{n:"Elevaciones frontales alternas",g:"h",m:"Deltoides anterior",rp:"10 reps c/lado",d:"Mancuerna al frente hasta la altura del hombro. Alterna brazos sin balancear el tronco hacia atrás. Hombro diario."}
+]}
+],cd:["Dorsal en barra","Isquiotibial en suelo","Rotación de tobillo"]},
+
+{id:4,name:"Hombro · Pierna (mitad del plan)",time:"A+B: ~50 min · +C+D: ~70 min",focus:"Hombro completo · Fuerza + Potencia + Pliometría pierna",hombro:true,
+wu:[
+{n:"Trote en puesto 45 seg",d:"Activa circulación general y eleva temperatura antes del trabajo de pierna pesado."},
+{n:"Shoulder dislocations x10",d:"Con banda o palo, agarre ancho. Pasa de adelante hacia atrás sin doblar los codos. Moviliza hombro completo."},
+{n:"Sentadilla corporal x12",d:"Lenta y controlada. Calienta rodilla, cadera y tobillo antes de poner carga en la barra."},
+{n:"W raise en suelo x12",d:"Boca abajo, mancuernas muy ligeras. Forma una W con los brazos levantando. Activa deltoides posterior y romboides."}
+],
+bl:[
+{n:"Bloque A",met:"c",s:"3 series",rest:"90 seg entre rondas",opt:false,ex:[
+{n:"Sentadilla con barra",g:"p",m:"Cuádriceps · Glúteo · Isquiotibial",rp:"6 reps",d:"Barra en trapecio, pies a ancho de hombros. Baja hasta paralelo o por debajo si la movilidad lo permite. Subida explosiva."},
+{n:"Press militar de pie con barra",g:"h",m:"Deltoides anterior · Deltoides medio · Tríceps",rp:"8 reps",d:"Core activado, no arquees la lumbar. Empuja la barra sobre la cabeza hasta bloqueo total de codo. Ejercicio rey del hombro."},
+{n:"Box jump bilateral",g:"p",m:"Cuádriceps · Glúteo · Gemelos",rp:"6 reps",d:"Desde posición atlética, salta al cajón y aterriza en semiflexión. Baja caminando. Potencia máxima en cada salto."},
+{n:"Elevaciones laterales mancuernas",g:"h",m:"Deltoides medio",rp:"14 reps",d:"Codos ligeramente flexionados, sube hasta la altura del hombro. Pausa 1 seg arriba. No uses inercia del torso."}
+]},
+{n:"Bloque B",met:"c",s:"3 series",rest:"75 seg entre rondas",opt:false,ex:[
+{n:"Peso muerto rumano",g:"p",m:"Isquiotibial · Glúteo · Erector espinal",rp:"8 reps",d:"Rodillas ligeramente flexionadas. Desliza la barra por las piernas hasta sentir tensión máxima en el isquiotibial."},
+{n:"Elevaciones frontales alternas",g:"h",m:"Deltoides anterior",rp:"10 reps c/lado",d:"Mancuerna al frente hasta la altura del hombro. Alterna brazos sin balancear el tronco hacia atrás. Control en la bajada."},
+{n:"Bulgarian split squat explosivo",g:"p",m:"Cuádriceps · Glúteo mayor · Isquiotibial",rp:"6 reps c/pierna",d:"Pie trasero en banco, baja hasta muslo paralelo y sube explosivo. Máxima demanda de fuerza y potencia unilateral."},
+{n:"Face pull en polea",g:"h",m:"Deltoides posterior · Manguito rotador",rp:"15 reps",d:"Polea alta, tira hacia la cara separando las manos al final. Trabaja manguito rotador y deltoides posterior."}
+]},
+{n:"Bloque C — opcional",met:"c",s:"2 series",rest:"75 seg entre rondas",opt:true,ex:[
+{n:"Single-leg hop lateral",g:"p",m:"Glúteo medio · Cuádriceps · Estabilizadores tobillo",rp:"6 reps c/pierna",d:"Saltos laterales en una sola pierna de lado a lado. Combina potencia lateral y estabilidad de tobillo y rodilla."},
+{n:"Press Arnold mancuernas",g:"h",m:"Deltoides 3 cabezas · Tríceps",rp:"10 reps",d:"Empieza con palmas hacia ti y rota al subir. Activa las tres cabezas del deltoides en un solo movimiento fluido."}
+]},
+{n:"Bloque D — opcional",met:"s",s:"3 series",rest:"45 seg entre ejercicios",opt:true,ex:[
+{n:"Elevaciones laterales en cables",g:"h",m:"Deltoides medio",rp:"15 reps",d:"El cable mantiene tensión en todo el arco del movimiento. Más efectivo que la mancuerna para el deltoides medio."},
+{n:"W raise en banco inclinado",g:"h",m:"Deltoides posterior · Romboides · Trapecio medio",rp:"15 reps",d:"Boca abajo en banco 45°, mancuernas muy ligeras. Forma una W con los brazos. Trabaja deltoides posterior y romboides."},
+{n:"Face pull con rotación externa",g:"h",m:"Manguito rotador · Deltoides posterior",rp:"15 reps",d:"Al final del jalón rota los antebrazos hacia arriba. Trabaja el manguito rotador. Salud estructural del hombro."}
+]}
+],cd:["Movilidad de hombro","Glúteo en suelo (figura 4)","Estiramiento de tobillo"]},
+
+{id:5,name:"Pecho y tríceps · Potencia bilateral",time:"A+B: ~45 min · +C+D: ~65 min",focus:"Pecho · Tríceps · Potencia bilateral",hombro:false,
+wu:[
+{n:"Trote en puesto 45 seg",d:"Rodillas altas. Activa la frecuencia de paso y eleva la temperatura corporal rápidamente."},
+{n:"Shoulder dislocations x10",d:"Con banda o palo, agarre ancho. Pasa de adelante hacia atrás sin doblar los codos. Moviliza todo el hombro."},
+{n:"Push-up con pausa x6",d:"Baja y pausa 2 seg en el fondo. Activa pecho y hombro anterior con control total antes de la carga."},
+{n:"Step-up sin peso x10 c/pierna",d:"Sube al cajón de forma controlada activando el glúteo. Prepara la articulación para la explosividad."}
+],
+bl:[
+{n:"Bloque A",met:"c",s:"3 series",rest:"80 seg entre rondas",opt:false,ex:[
+{n:"Sentadilla pausa 3 seg + salto",g:"p",m:"Cuádriceps · Glúteo · Gemelos",rp:"5 reps",d:"Baja a sentadilla, pausa 3 seg sin rebotar y sube explosivo convirtiendo en salto. Combina tiempo bajo tensión con potencia máxima."},
+{n:"Press de banca con barra",g:"s",m:"Pectoral mayor · Deltoides anterior · Tríceps",rp:"8 reps",d:"Escápulas retraídas, barra baja al esternón, codos a 45°. Empuje explosivo desde la posición más baja."},
+{n:"Box jump con lastre ligero",g:"p",m:"Cuádriceps · Glúteo · Gemelos",rp:"5 reps",d:"Box jump con chaleco o mancuernas ligeras. Aumenta la demanda de potencia sin comprometer la técnica de aterrizaje."},
+{n:"Fondos en paralelas",g:"s",m:"Pectoral · Tríceps · Deltoides anterior",rp:"10 reps",d:"Tronco ligeramente inclinado para mayor activación de pecho. Baja hasta que el hombro quede paralelo al codo."}
+]},
+{n:"Bloque B",met:"c",s:"3 series",rest:"60 seg entre rondas",opt:false,ex:[
+{n:"Step-up explosivo a cajón",g:"p",m:"Cuádriceps · Glúteo medio",rp:"6 reps c/pierna",d:"Sube al cajón con impulso alternando piernas. Aterriza controlado absorbiendo el impacto con rodilla y cadera."},
+{n:"Press inclinado con mancuernas",g:"s",m:"Pectoral superior · Deltoides anterior · Tríceps",rp:"10 reps",d:"Banco a 30–45°, mancuernas bajan al pectoral superior. Mayor activación de la zona clavicular del pecho."},
+{n:"Jump squat peso corporal",g:"p",m:"Cuádriceps · Glúteo · Gemelos",rp:"10 reps",d:"Sentadilla hasta 90° y explosión hacia arriba. Aterriza suave absorbiendo primero con la punta del pie."},
+{n:"Press Arnold mancuernas",g:"s",m:"Pectoral · Tríceps · Deltoides anterior",rp:"10 reps",d:"Empieza con palmas hacia ti y rota al subir en posición de press. Activa el pectoral superior y deltoides anterior."}
+]},
+{n:"Bloque C — opcional",met:"c",s:"2 series",rest:"60 seg entre rondas",opt:true,ex:[
+{n:"Sentadilla pausa 2 seg",g:"p",m:"Cuádriceps · Glúteo",rp:"8 reps",d:"Baja controlado, pausa 2 seg en el fondo sin rebotar y empuja. Desarrolla fuerza en el rango más difícil del movimiento."},
+{n:"Aperturas con mancuernas",g:"s",m:"Pectoral mayor fibras medias",rp:"12 reps",d:"En banco plano, mancuernas bajan describiendo un arco hasta nivel del hombro. Estiramiento máximo del pectoral en cada rep."}
+]},
+{n:"Bloque D — opcional",met:"s",s:"3 series",rest:"45 seg entre ejercicios",opt:true,ex:[
+{n:"Extensión tríceps sobre cabeza",g:"s",m:"Tríceps cabeza larga",rp:"12 reps",d:"Mancuerna detrás de la cabeza, codos apuntan al techo. Estira la cabeza larga del tríceps que los fondos no activan completamente."},
+{n:"Fondos tríceps en banco",g:"s",m:"Tríceps · Deltoides anterior",rp:"12 reps",d:"Manos en banco detrás del cuerpo, pies en suelo. Baja hasta 90° de codo y empuja. Pies elevados para más dificultad."},
+{n:"Face pull en polea",g:"h",m:"Deltoides posterior · Manguito rotador",rp:"15 reps",d:"Polea alta, tira hacia la cara separando las manos al final. Activa manguito rotador y deltoides posterior. Hombro diario."}
+]}
+],cd:["Pecho en pared","Cuádriceps de pie","Hombro cruzado"]},
+
+{id:6,name:"Espalda y bíceps · Potencia unilateral",time:"A+B: ~45 min · +C+D: ~65 min",focus:"Espalda · Bíceps · Potencia unilateral",hombro:false,
+wu:[
+{n:"Lateral shuffle x30 seg",d:"Pasos laterales rápidos. Activa el glúteo medio y prepara el movimiento lateral para los bounds."},
+{n:"Lunge sin peso x10 c/pierna",d:"Lento y controlado. Calienta la rodilla y la cadera antes de la explosividad unilateral."},
+{n:"Band row x15",d:"Con banda anclada, tira hacia el ombligo. Activa romboides y trapecio medio antes de los jalones pesados."},
+{n:"Cat-cow x8",d:"En cuadrupedia, alterna flexión y extensión de columna. Moviliza espalda baja y columna torácica."}
+],
+bl:[
+{n:"Bloque A",met:"c",s:"3 series",rest:"90 seg entre rondas",opt:false,ex:[
+{n:"Bulgarian split squat explosivo",g:"p",m:"Cuádriceps · Glúteo mayor · Isquiotibial",rp:"6 reps c/pierna",d:"Pie trasero en banco, baja hasta muslo paralelo y sube explosivo. Máxima demanda de fuerza y potencia unilateral."},
+{n:"Jalón al pecho agarre estrecho",g:"s",m:"Dorsal inferior · Bíceps · Pectoral costal",rp:"8 reps",d:"Agarre estrecho, tira hasta el esternón. Mayor activación del dorsal inferior y bíceps respecto al agarre ancho."},
+{n:"Lateral bound",g:"p",m:"Glúteo medio · Cuádriceps · Estabilizadores tobillo",rp:"6 reps c/pierna",d:"Salto lateral de una pierna a la otra cubriendo la mayor distancia posible. Activa glúteo medio y coordinación lateral."},
+{n:"Remo mancuerna un brazo",g:"s",m:"Dorsal · Romboides · Bíceps",rp:"10 reps c/lado",d:"Rodilla en banco, espalda paralela al suelo. Tira el codo hacia el techo. Pausa de contracción al final del rep."}
+]},
+{n:"Bloque B",met:"c",s:"3 series",rest:"60 seg entre rondas",opt:false,ex:[
+{n:"Single-leg box jump",g:"p",m:"Cuádriceps · Glúteo · Estabilizadores tobillo",rp:"5 reps c/pierna",d:"Salta al cajón desde una sola pierna y aterriza en la misma pierna en semiflexión. Alta demanda de estabilidad y potencia."},
+{n:"Remo en polea sentado",g:"s",m:"Dorsal · Romboides · Trapecio medio",rp:"12 reps",d:"Pecho contra el pad, tira hasta que los codos queden atrás del torso. Contrae la escápula al final de cada rep."},
+{n:"Depth drop a salto",g:"p",m:"Cuádriceps · Gemelos · Tendón de Aquiles",rp:"5 reps",d:"Bájate de un cajón bajo y al contactar el suelo salta inmediatamente hacia arriba. Entrena el ciclo estiramiento-acortamiento."},
+{n:"Pull-over en polea",g:"s",m:"Dorsal · Pectoral costal · Core",rp:"12 reps",d:"De pie frente a la polea alta, brazos extendidos. Lleva las manos al muslo describiendo un arco. Trabaja el dorsal en estiramiento."}
+]},
+{n:"Bloque C — opcional",met:"c",s:"2 series",rest:"60 seg entre rondas",opt:true,ex:[
+{n:"Step-down excéntrico lento",g:"p",m:"Cuádriceps · Estabilizadores rodilla",rp:"8 reps c/pierna",d:"Baja desde el cajón en 4 seg en una sola pierna. Fortalece el cuádriceps excéntricamente, clave para trote en cuesta abajo."},
+{n:"Curl bíceps con barra",g:"s",m:"Bíceps · Braquial",rp:"10 reps",d:"Codos pegados al torso. Controla la bajada en 2 seg. Complemento de aislamiento después del trabajo de jalón."}
+]},
+{n:"Bloque D — opcional",met:"s",s:"3 series",rest:"45 seg entre ejercicios",opt:true,ex:[
+{n:"Curl predicador en banco",g:"s",m:"Bíceps cabeza corta",rp:"12 reps",d:"Apoya el tríceps en el banco inclinado. Elimina el impulso del hombro y aísla completamente el bíceps en cada rep."},
+{n:"Curl bíceps alterno mancuernas",g:"s",m:"Bíceps · Braquial",rp:"10 reps c/lado",d:"Alterna brazos sin rotar el torso. Permite mayor concentración en cada brazo y control total del movimiento."},
+{n:"Elevaciones laterales cables",g:"h",m:"Deltoides medio",rp:"14 reps",d:"El cable mantiene tensión en todo el arco del movimiento. Más efectivo que la mancuerna para el deltoides medio. Hombro diario."}
+]}
+],cd:["Dorsal en barra","Cuádriceps de pie","Pantorrilla en pared"]},
+
+{id:7,name:"Pecho y tríceps · Fuerza máxima",time:"A+B: ~50 min · +C+D: ~70 min",focus:"Pecho · Tríceps · Fuerza máxima bilateral",hombro:false,
+wu:[
+{n:"Peso muerto barra vacía x10",d:"Engrasa el patrón de bisagra antes de cargar. Espalda neutral, empuja el suelo con los pies."},
+{n:"Push-up explosivo x8",d:"Baja controlado y sube con impulso (manos despegan del suelo). Activa el sistema nervioso para la carga pesada."},
+{n:"Cat-cow x8",d:"En cuadrupedia, alterna flexión y extensión de columna. Moviliza espalda baja y columna torácica."},
+{n:"Rotación de cadera x8 c/lado",d:"De pie, rodilla al pecho y rotación externa. Moviliza la articulación coxofemoral antes del trabajo pesado."}
+],
+bl:[
+{n:"Bloque A",met:"c",s:"3 series",rest:"2 min entre rondas",opt:false,ex:[
+{n:"Sentadilla frontal o goblet pesado",g:"p",m:"Cuádriceps · Core · Glúteo",rp:"6 reps",d:"Mayor demanda en cuádriceps y core que la sentadilla trasera. Si es frontal mantén los codos altos para no perder la barra."},
+{n:"Press de banca agarre estrecho",g:"s",m:"Tríceps · Pectoral interno · Deltoides anterior",rp:"6 reps",d:"Agarre a ancho de hombros. Mayor activación de tríceps que el press tradicional. Codos a 45° durante todo el recorrido."},
+{n:"Peso muerto convencional",g:"p",m:"Isquiotibial · Glúteo · Erector espinal · Trapecio",rp:"5 reps",d:"El ejercicio más demandante del sistema nervioso. Espalda neutral, empuja el suelo con los pies, no jales la barra."},
+{n:"Fondos lastrados en paralelas",g:"s",m:"Pectoral · Tríceps",rp:"8 reps",d:"Con cinturón de lastre o mancuerna entre piernas. Tronco ligeramente inclinado para mantener activación de pecho."}
+]},
+{n:"Bloque B",met:"c",s:"3 series",rest:"75 seg entre rondas",opt:false,ex:[
+{n:"Hip thrust con barra",g:"p",m:"Glúteo mayor · Isquiotibial proximal",rp:"10 reps",d:"Espalda alta en banco, barra en cadera. Empuja hacia arriba apretando el glúteo en el techo del movimiento."},
+{n:"Press inclinado con barra",g:"s",m:"Pectoral superior · Deltoides anterior",rp:"8 reps",d:"Banco a 30–45°, barra baja al pectoral superior. Escápulas retraídas durante todo el movimiento."},
+{n:"Bulgarian split squat",g:"p",m:"Cuádriceps · Glúteo mayor · Isquiotibial",rp:"8 reps c/pierna",d:"Pie trasero en banco, baja hasta muslo paralelo. Mayor demanda unilateral que la sentadilla. Torso erguido en todo momento."},
+{n:"Press francés barra EZ",g:"s",m:"Tríceps cabeza larga",rp:"10 reps",d:"Acostado, barra baja a la frente doblando solo los codos. Mantén los codos apuntando al techo en todo momento."}
+]},
+{n:"Bloque C — opcional",met:"c",s:"2 series",rest:"60 seg entre rondas",opt:true,ex:[
+{n:"Box jump bilateral",g:"p",m:"Cuádriceps · Glúteo · Gemelos",rp:"6 reps",d:"Desde posición atlética, salta al cajón y aterriza en semiflexión. Baja caminando. Mantén la potencia en cada salto."},
+{n:"Aperturas con mancuernas",g:"s",m:"Pectoral mayor fibras medias",rp:"12 reps",d:"En banco plano, mancuernas bajan describiendo un arco hasta nivel del hombro. Estiramiento máximo del pectoral en cada rep."}
+]},
+{n:"Bloque D — opcional",met:"s",s:"3 series",rest:"45 seg entre ejercicios",opt:true,ex:[
+{n:"Press francés barra EZ",g:"s",m:"Tríceps cabeza larga",rp:"10 reps",d:"Acostado, barra baja a la frente doblando solo los codos. Mantén los codos apuntando al techo en todo momento."},
+{n:"Extensión tríceps en polea cuerda",g:"s",m:"Tríceps cabeza lateral",rp:"12 reps",d:"Con cuerda, al extender separa las manos hacia afuera al final. Mayor activación de la cabeza lateral del tríceps."},
+{n:"W raise en banco inclinado",g:"h",m:"Deltoides posterior · Romboides · Trapecio medio",rp:"15 reps",d:"Boca abajo en banco 45°, mancuernas muy ligeras. Forma una W con los brazos. Trabaja deltoides posterior y romboides. Hombro diario."}
+]}
+],cd:["Pecho en pared","Glúteo en suelo","Movilidad torácica"]},
+
+{id:8,name:"Hombro · Pierna (cierre del plan)",time:"A+B: ~50 min · +C+D: ~70 min",focus:"Hombro completo · Fuerza + Potencia + Pliometría pierna",hombro:true,
+wu:[
+{n:"Jumping jacks 45 seg",d:"Activa circulación general. Calienta tobillo, rodilla y cadera antes del trabajo de pierna y hombro."},
+{n:"Shoulder dislocations x10",d:"Con banda o palo, agarre ancho. Pasa de adelante hacia atrás sin doblar los codos. Moviliza todo el complejo del hombro."},
+{n:"Sentadilla goblet x10",d:"Con mancuerna ligera, lenta y controlada. Engrasa el patrón de sentadilla antes de cargar."},
+{n:"Band pull-apart x15",d:"Banda al pecho, brazos extendidos. Activa deltoides posterior, romboides y trapecio medio."}
+],
+bl:[
+{n:"Bloque A",met:"c",s:"3 series",rest:"90 seg entre rondas",opt:false,ex:[
+{n:"Sentadilla frontal o goblet pesado",g:"p",m:"Cuádriceps · Core · Glúteo",rp:"6 reps",d:"Mayor demanda en cuádriceps y core que la sentadilla trasera. Si es frontal mantén los codos altos para no perder la barra."},
+{n:"Press militar mancuernas de pie",g:"h",m:"Deltoides anterior · Deltoides medio · Tríceps",rp:"10 reps",d:"Variante con mancuernas del press militar. Permite mayor rango de movimiento y trabaja estabilizadores del hombro de forma independiente."},
+{n:"Broad jump",g:"p",m:"Cuádriceps · Glúteo · Isquiotibial",rp:"5 reps",d:"Salto horizontal máximo desde dos piernas. Aterriza en semiflexión absorbiendo con cadera y rodilla al mismo tiempo."},
+{n:"Elevaciones laterales mancuernas",g:"h",m:"Deltoides medio",rp:"14 reps",d:"Codos ligeramente flexionados, sube hasta la altura del hombro. Pausa 1 seg arriba. No uses inercia del torso."}
+]},
+{n:"Bloque B",met:"c",s:"3 series",rest:"75 seg entre rondas",opt:false,ex:[
+{n:"Hip thrust con barra",g:"p",m:"Glúteo mayor · Isquiotibial proximal",rp:"10 reps",d:"Espalda alta en banco, barra en cadera. Empuja hacia arriba apretando el glúteo en el techo del movimiento."},
+{n:"Face pull en polea",g:"h",m:"Deltoides posterior · Manguito rotador",rp:"15 reps",d:"Polea alta, tira hacia la cara separando las manos al final. Trabaja manguito rotador y deltoides posterior."},
+{n:"Single-leg box jump",g:"p",m:"Cuádriceps · Glúteo · Estabilizadores tobillo",rp:"5 reps c/pierna",d:"Salta al cajón desde una sola pierna y aterriza en la misma pierna en semiflexión. Alta demanda de estabilidad y potencia."},
+{n:"Press Arnold mancuernas",g:"h",m:"Deltoides 3 cabezas · Tríceps",rp:"10 reps",d:"Empieza con palmas hacia ti y rota al subir. Activa las tres cabezas del deltoides en un solo movimiento fluido."}
+]},
+{n:"Bloque C — opcional",met:"c",s:"2 series",rest:"75 seg entre rondas",opt:true,ex:[
+{n:"Split jump (tijera explosiva)",g:"p",m:"Cuádriceps · Glúteo · Gemelos",rp:"8 reps c/pierna",d:"En posición de zancada, salta y cambia de pierna en el aire. Alta demanda cardiovascular y pliométrica simultánea."},
+{n:"Elevaciones frontales alternas",g:"h",m:"Deltoides anterior",rp:"10 reps c/lado",d:"Mancuerna al frente hasta la altura del hombro. Alterna brazos sin balancear el tronco hacia atrás. Control en la bajada."}
+]},
+{n:"Bloque D — opcional",met:"s",s:"3 series",rest:"45 seg entre ejercicios",opt:true,ex:[
+{n:"Elevaciones laterales en cables",g:"h",m:"Deltoides medio",rp:"15 reps",d:"El cable mantiene tensión en todo el arco del movimiento. Más efectivo que la mancuerna para el deltoides medio."},
+{n:"W raise en banco inclinado",g:"h",m:"Deltoides posterior · Romboides · Trapecio medio",rp:"15 reps",d:"Boca abajo en banco 45°, mancuernas muy ligeras. Forma una W con los brazos. Trabaja deltoides posterior y romboides."},
+{n:"Face pull con rotación externa",g:"h",m:"Manguito rotador · Deltoides posterior",rp:"15 reps",d:"Al final del jalón rota los antebrazos hacia arriba. Trabaja el manguito rotador. Salud estructural del hombro."}
+]}
+],cd:["Movilidad de hombro","Glúteo en suelo (figura 4)","Pantorrilla en pared"]}
+];
+
+function ml(m){return m==='c'?'<span class="bspec mc">Circuito</span>':'<span class="bspec msp">Superserie</span>'}
+function gtag(g){
+  if(g==='p') return '<span class="gtag gp">Pierna</span>';
+  if(g==='h') return '<span class="gtag gh">Hombro</span>';
+  return '<span class="gtag gs">Superior</span>';
+}
+
+function render(r){
+  const wu=r.wu.map(w=>`<div class="wu-row"><div class="wu-name">${w.n}</div><div class="wu-desc">${w.d}</div></div>`).join('');
+  const bl=r.bl.map(b=>{
+    const rows=b.ex.map(e=>`<div class="ex-row">
+      <div>
+        <div class="ex-name">${e.n}</div>
+        <div class="ex-muscle">${e.m}</div>
+        <div class="ex-desc">${e.d}</div>
+      </div>
+      <div class="ex-group">${gtag(e.g)}</div>
+      <div class="ex-reps">${e.rp}</div>
+    </div>`).join('');
+    return `<div class="bcard${b.opt?' opt':''}">
+      <div class="bhead">
+        <span class="bname">${b.n}</span>
+        <div class="bspecs">${ml(b.met)}<span class="bspec">${b.s}</span><span class="bspec">${b.rest}</span></div>
+      </div>
+      <div class="ex-list">${rows}</div>
+    </div>`;
+  }).join('');
+  const cd=r.cd.map(c=>`<span class="cd-item">${c}</span>`).join('');
+  return `<div class="r-header">
+    <div class="r-num">RUTINA ${r.id} / 8</div>
+    <div class="r-title">${r.name}</div>
+    <div class="tags">
+      <span class="tag tag-time">${r.time}</span>
+      <span class="tag">${r.focus}</span>
+      <span class="tag tag-opt">C y D opcionales</span>
+    </div>
+  </div>
+  <div class="slbl">Calentamiento — 5 min</div>
+  <div class="wu-list">${wu}</div>
+  <div class="slbl" style="margin-top:4px">Bloques de trabajo</div>
+  ${bl}
+  <div class="slbl">Vuelta a la calma</div>
+  <div class="cd-list">${cd}</div>`;
+}
+
+const nav=document.getElementById('nav'),ct=document.getElementById('ct');
+R.forEach(r=>{
+  const b=document.createElement('button');
+  b.className='nb'+(r.hombro?' hombro-pill':'')+(r.id===1?' active':'');
+  b.textContent=`R${r.id}${r.hombro?' 🫶':''}`;
+  b.onclick=()=>{
+    document.querySelectorAll('.nb').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    ct.innerHTML=render(r);
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  nav.appendChild(b);
+});
+ct.innerHTML=render(R[0]);
+</script>
+</body>
+</html>
